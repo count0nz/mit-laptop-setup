@@ -1,6 +1,6 @@
 # Run in PowerShell as Administrator. Installs OpenSSH Server, key-only for Luna.
 $ErrorActionPreference = 'Stop'
-$pub = 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJYEB4Q9ZIyFNHl4aqcV2VoFEy5d5/d2X1lXILYvWLO8 hatch'
+$pub = 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEwsjeDctOgOaeyxD/kJkJSDHGZWuvSbWQ/3fWC3ltCg phillip@infinity'
 
 $cap = Get-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
 if ($cap.State -ne 'Installed') { Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0 }
