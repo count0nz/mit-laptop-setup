@@ -19,7 +19,10 @@ $apps = @(
   @{ Id = 'Zoom.Zoom';                 Name = 'Zoom' },
   @{ Id = 'VideoLAN.VLC';              Name = 'VLC (lecture videos)' },
   @{ Id = '7zip.7zip';                 Name = '7-Zip' },
-  @{ Id = 'Notepad++.Notepad++';       Name = 'Notepad++' }
+  @{ Id = 'Notepad++.Notepad++';       Name = 'Notepad++' },
+  @{ Id = 'DigitalScholar.Zotero';     Name = 'Zotero (assignment referencing)' },
+  @{ Id = 'ShareX.ShareX';             Name = 'ShareX (screenshots)' },
+  @{ Id = 'voidtools.Everything';      Name = 'Everything (fast file search)' }
 )
 foreach ($app in $apps) {
   Write-Host "`nInstalling $($app.Name)..." -ForegroundColor Yellow
