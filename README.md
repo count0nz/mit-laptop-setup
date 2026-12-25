@@ -13,3 +13,11 @@ adds Canvas / Learner Portal / student email desktop shortcuts, enlarges
 the mouse pointer, and opens Office 365 + Canvas for sign-in.
 
 Safe to re-run - already-installed apps are skipped.
+
+## Windows Home -> Pro after a clean install
+
+Laptops with a Home key in firmware reinstall Home even if you bought Pro.
+Settings > System > Activation > Change product key:
+1. Enter the generic Pro upgrade key `VK7JG-NPHTM-C97JM-9MPGT-3V66T`
+   (switches edition only, does not activate), restart.
+2. Enter your own Pro key to activate.
