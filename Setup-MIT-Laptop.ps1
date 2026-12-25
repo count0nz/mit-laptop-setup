@@ -28,8 +28,18 @@ foreach ($app in $apps) {
   winget install --id $app.Id --exact --silent --accept-package-agreements --accept-source-agreements
 }
 
-# --- 2. MIT folders ---
-$base = Join-Path $env:USERPROFILE 'Documents\MIT Level 4'
+# --- 2. MIT folders (inside OneDrive so they sync/back up; falls back to Documents) ---
+$oneDrive = $env:OneDrive
+if (-not $oneDrive -or -not (Test-Path $oneDrive)) {
+  $candidate = Join-Path $env:USERPROFILE 'OneDrive'
+  if (Test-Path $candidate) { $oneDrive = $candidate }
+}
+if ($oneDrive -and (Test-Path $oneDrive)) {
+  $base = Join-Path $oneDrive 'MIT Level 4'
+} else {
+  $base = Join-Path $env:USERPROFILE 'Documents\MIT Level 4'
+  Write-Host "OneDrive folder not found yet - using Documents. Sign in to OneDrive, then re-run." -ForegroundColor Yellow
+}
 $folders = @(
   'Semester 1\Effective Communication',
   'Semester 1\Cultural Diversity',
