@@ -53,6 +53,20 @@ $folders = @(
 foreach ($f in $folders) { New-Item -ItemType Directory -Force -Path (Join-Path $base $f) | Out-Null }
 Write-Host "`nMIT folders created in $base" -ForegroundColor Green
 
+# --- 2b. New documents go to the MIT folder, not OneDrive root ---
+# Word/Excel/PowerPoint default save location -> OneDrive\MIT Level 4\Assignments
+if ($oneDrive -and (Test-Path $oneDrive)) {
+  $saveTo = Join-Path $base 'Assignments'
+  foreach ($ver in '16.0') {
+    foreach ($appName in 'Word','Excel','PowerPoint') {
+      $key = "HKCU:\Software\Microsoft\Office\$ver\$appName\Options"
+      if (-not (Test-Path $key)) { New-Item -Path $key -Force | Out-Null }
+      Set-ItemProperty -Path $key -Name 'DOC-PATH' -Value $saveTo -ErrorAction SilentlyContinue
+    }
+  }
+  Write-Host "Office default save folder set to $saveTo (no more OneDrive root clutter)." -ForegroundColor Green
+}
+
 # --- 3. Desktop shortcuts to MIT tools ---
 $desktop = [Environment]::GetFolderPath('Desktop')
 $links = @{
