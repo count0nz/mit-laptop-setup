@@ -16,7 +16,6 @@ $apps = @(
   @{ Id = 'Google.Chrome';             Name = 'Google Chrome' },
   @{ Id = 'Mozilla.Firefox';           Name = 'Firefox' },
   @{ Id = 'Adobe.Acrobat.Reader.64-bit'; Name = 'Adobe Acrobat Reader (PDFs/forms)' },
-  @{ Id = 'Zoom.Zoom';                 Name = 'Zoom' },
   @{ Id = 'VideoLAN.VLC';              Name = 'VLC (lecture videos)' },
   @{ Id = '7zip.7zip';                 Name = '7-Zip' },
   @{ Id = 'Notepad++.Notepad++';       Name = 'Notepad++' },
