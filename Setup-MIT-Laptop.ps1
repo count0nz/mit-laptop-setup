@@ -61,7 +61,19 @@ Write-Host "Desktop shortcuts added: Canvas, Learner Portal, Student Email, Onbo
 Set-ItemProperty -Path 'HKCU:\Control Panel\Cursors' -Name 'CursorBaseSize' -Value 48 -ErrorAction SilentlyContinue
 Write-Host "Mouse pointer enlarged (takes effect after sign-out/in)." -ForegroundColor Green
 
-# --- 5. Open the sign-in pages so you can log in ---
+# --- 5. Keep this laptop YOURS: block the "join organisation / let MIT manage
+#        my device" prompt when signing in with your MIT account ---
+# Needs admin; if it fails, re-run PowerShell as Administrator.
+try {
+  $wj = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WorkplaceJoin'
+  if (-not (Test-Path $wj)) { New-Item -Path $wj -Force | Out-Null }
+  Set-ItemProperty -Path $wj -Name 'BlockAADWorkplaceJoin' -Value 1 -Type DWord
+  Write-Host "Organisation device-join prompt blocked - sign in to apps only, laptop stays yours." -ForegroundColor Green
+} catch {
+  Write-Host "Could not set join block (run as Administrator). Manual fallback: untick 'Allow my organisation to manage my device' / choose 'No, sign in to this app only'." -ForegroundColor Yellow
+}
+
+# --- 6. Open the sign-in pages so you can log in ---
 Write-Host "`nOpening Office 365 and Canvas - sign in with your MIT student email." -ForegroundColor Cyan
 Start-Process 'https://www.office.com'
 Start-Process 'https://canvas.manukau.ac.nz'
