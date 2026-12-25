@@ -104,6 +104,10 @@ Write-Host "`nOpening Office 365 and Canvas - sign in with your MIT student emai
 Start-Process 'https://www.office.com'
 Start-Process 'https://canvas.manukau.ac.nz'
 
+# --- 7. Update everything winget knows about ---
+Write-Host "`nUpdating all apps with winget..." -ForegroundColor Yellow
+winget upgrade --all --include-unknown --silent --accept-package-agreements --accept-source-agreements
+
 Write-Host "`n=== Done ===" -ForegroundColor Cyan
 Write-Host "Next steps:"
 Write-Host " 1. Sign in to Word/Outlook/Teams/OneDrive with your MIT student email (hard326@manukaumail.com) - that activates your free Office 365."
